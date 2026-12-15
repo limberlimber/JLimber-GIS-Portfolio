@@ -34,8 +34,8 @@ html{scroll-padding-top:72px}
 <div class="wrap">
 <nav>
 <a href="#holt-town">Holt Town</a>
-<a href="#sunless-sea">Sunless Sea</a>
 <a href="#syracuse">Syracuse</a>
+<a href="#sunless-sea">Sunless Sea</a>
 <a href="#contact">Contact</a>
 </nav>
 </div>
@@ -43,11 +43,11 @@ html{scroll-padding-top:72px}
 
 <style>
 .hero{border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,6vw,72px)}
 .hero h1{font-size:clamp(40px,6vw,64px);color:var(--navy)}
 .hero .sub{font-size:22px;margin:10px 0 22px;color:var(--ink)}
 .hero .rule{border:0;border-top:2px solid var(--navy);margin:22px 0;width:120px}
-.hero p{margin:0 0 16px;max-width:60ch}
+.hero p{margin:0 0 16px;max-width:75ch}
 .hero figure{margin:0}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -59,9 +59,6 @@ html{scroll-padding-top:72px}
 <p>I have worked with ArcGIS for six years. I learned it over the course of my studies at VCU, used it for regional analysis at the Metropolitan Washington Council of Governments (MWCOG), and relied on it most heavily at the City of Syracuse. I developed my skills further while earning my MSc in Planning at the University of Manchester, and now build maps in QGIS and for the web in my own time.</p>
 <p>These are three examples of my work.</p>
 </div>
-<figure>
-<img src="img/holt-town.jpg" alt="3D land use model of the Holt Town regeneration scheme in east Manchester, with proposed buildings colored by use along a green river corridor" width="1600" height="1230">
-</figure>
 </div>
 </section>
 
@@ -117,12 +114,25 @@ html{scroll-padding-top:72px}
 </div>
 </section>
 
+
+<section class="proj" id="syracuse">
+<div class="wrap">
+<div class="txt">
+<h2><span class="n">2.</span> Syracuse Sidewalk Workplan</h2>
+<p>At the City of Syracuse, I built and maintained the master Sidewalk Planning Geodatabase. When work began on the 2024–2025 building phases of the Sidewalk Replacement Program, I pulled the relevant layers from this database into Adobe Illustrator to create this map, which was shown to construction companies and elected officials. It was designed to be printed on 11x17 paper. The City of Syracuse asked me to share only this map with potential employers, but you can reach out to my supervisor, Neil Milcarek Burke, about the rest of my GIS work there. Click the map to open the full PDF.</p>
+</div>
+<figure>
+<a href="syracuse-workplan.pdf" target="_blank" rel="noopener" title="Open the full size PDF"><img src="img/syracuse-workplan.jpg" alt="City of Syracuse 2024 to 2025 sidewalk workplan map showing planned and previous sidewalk work, snow clearing routes and ARPA qualified census tracts" width="1200" height="1854" loading="lazy"></a>
+</figure>
+</div>
+</section>
+
 <section class="proj map" id="sunless-sea">
 <div class="wrap">
 <div class="txt">
-<h2><span class="n">2.</span> The Sunless Sea</h2>
+<h2><span class="n">3.</span> The Sunless Sea</h2>
 <div class="bd">
-<p>I built this interactive map for a political, economic, and war simulation game in a fantasy world. When the game began, key information was split between a hard-to-read image file made by our GM and a 150-page Word document. I brought all this information into one place and made it visually clear. More than 30 players have used it for a thousand hours since. More recently, I used Claude to build a 3D model of the Isles from my shapefiles, which can be accessed in the sidebar. The web version includes downloadable GIS files.</p>
+<p>I built this interactive map for a political, economic, and war simulation game in a fantasy world. When the game began, key information was split between a hard-to-read image file made by our gamemaster and a 150-page Word document. I brought all this information into one place and made it visually clear. More than 30 players have used it for a thousand hours since. More recently, I used Claude to build a 3D model of the Isles from my shapefiles, which can be accessed in the sidebar. The web version includes downloadable GIS files.</p>
 </div>
 <a class="btn" href="https://jimbers.github.io/Sunless-Sea-Original-Map/">Open full screen</a>
 </div>
@@ -131,18 +141,6 @@ html{scroll-padding-top:72px}
 <iframe src="https://jimbers.github.io/Sunless-Sea-Original-Map/" title="The Sunless Sea interactive map" loading="lazy" allowfullscreen></iframe>
 <button class="cover" type="button">Click to explore the map</button>
 </div>
-</figure>
-</div>
-</section>
-
-<section class="proj" id="syracuse">
-<div class="wrap">
-<div class="txt">
-<h2><span class="n">3.</span> Syracuse Sidewalk Workplan</h2>
-<p>At the City of Syracuse, I built and maintained the master Sidewalk Planning Geodatabase. When work began on the 2024–2025 building phases of the Sidewalk Replacement Program, I pulled the relevant layers from this database into Adobe Illustrator to create this map, which was shown to construction companies and elected officials. It was designed to be printed on 11x17 paper. The city asked me to share only this map, but my supervisor, Neil Milcarek Burke, can speak to the rest of my GIS work there. Click the map to open the full PDF.</p>
-</div>
-<figure>
-<a href="syracuse-workplan.pdf" target="_blank" rel="noopener" title="Open the full size PDF"><img src="img/syracuse-workplan.jpg" alt="City of Syracuse 2024 to 2025 sidewalk workplan map showing planned and previous sidewalk work, snow clearing routes and ARPA qualified census tracts" width="1200" height="1854" loading="lazy"></a>
 </figure>
 </div>
 </section>
@@ -172,4 +170,3 @@ document.addEventListener('click',e=>{for(const l of document.querySelectorAll('
 </script>
 </body>
 </html>
-
