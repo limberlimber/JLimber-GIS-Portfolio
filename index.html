@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joseph Limber GIS Portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for an urban planner's GIS and mapping work. Visitors scroll through three projects, two with embedded interactive web maps they can pan and zoom and one with a large static map, each with a short write-up. It looks like a classic serif résumé turned into a web page, in navy and white, similar to a planner or cartographer's portfolio site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -45,7 +44,6 @@ html{scroll-padding-top:72px}
 .hero{border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(32px,6vw,72px)}
 .hero h1{font-size:clamp(40px,6vw,64px);color:var(--navy)}
-.hero .sub{font-size:22px;margin:10px 0 22px;color:var(--ink)}
 .hero .rule{border:0;border-top:2px solid var(--navy);margin:22px 0;width:120px}
 .hero p{margin:0 0 16px;max-width:60ch}
 .hero figure{margin:0}
@@ -71,34 +69,27 @@ html{scroll-padding-top:72px}
 .proj{padding-block:clamp(40px,6vw,80px);border-bottom:1px solid var(--line)}
 .proj:nth-of-type(even){background:var(--soft)}
 .proj .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
-.proj.flip .wrap{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
-.proj.flip .txt{order:2}
 .proj .n{font-size:20px;color:var(--navy);font-weight:600;margin-bottom:6px}
 .proj h2{font-size:clamp(32px,4.4vw,48px);color:var(--navy);margin-bottom:18px}
 .proj p{margin:0 0 16px;max-width:60ch}
-
 .proj figure{margin:0}
 .proj figure img{border:1px solid var(--line)}
 .btn{display:inline-block;margin:6px 12px 6px 0;padding:10px 18px;min-height:44px;background:var(--band);color:#fff;text-decoration:none;font-size:17px;border-radius:2px}
 .btn:hover,.btn:focus-visible{background:#163a5c;outline:2px solid var(--navy);outline-offset:2px}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--mute);margin-top:12px;padding:0;list-style:none}
-.key li{display:flex;align-items:center;gap:6px}
-.key i{width:14px;height:14px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.proj.map .wrap{max-width:1680px;grid-template-columns:minmax(0,1fr)}
+.proj.map .txt{max-width:900px}
+.proj.map .live{aspect-ratio:3/2;width:min(100%,calc(88vh * 1.5));margin:0 auto}
+@media(max-width:700px){.proj.map .live{aspect-ratio:2/3;width:min(100%,calc(80vh * 2 / 3))}}
 .live{position:relative;width:100%;border:1px solid var(--line);background:#dfe5ec}
 .live iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.live .cover{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:16px;font:inherit}
-.live .cover::after{content:"";}
-.live .cover{color:#fff;font-size:17px}
-.live .cover{text-shadow:none}
-.live .cover:not(:hover):not(:focus-visible){color:transparent}
-.live .cover{background:linear-gradient(transparent 70%,rgba(31,78,121,.55))}
-.live .cover:not(:hover):not(:focus-visible){background:transparent}
+.live .cover{position:absolute;inset:0;width:100%;border:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:16px;font:inherit;font-size:17px;color:#fff;background:linear-gradient(transparent 70%,rgba(31,78,121,.55))}
+.live .cover:not(:hover):not(:focus-visible){color:transparent;background:transparent}
 @media(hover:none){.live .cover,.live .cover:not(:hover):not(:focus-visible){color:#fff;background:linear-gradient(transparent 70%,rgba(31,78,121,.55))}}
 .live.on .cover{display:none}
-@media(max-width:820px){.proj .wrap,.proj.flip .wrap{grid-template-columns:minmax(0,1fr)}.proj.flip .txt{order:0}}
+@media(max-width:820px){.proj .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 
-<section class="proj" id="holt-town">
+<section class="proj map" id="holt-town">
 <div class="wrap">
 <div class="txt">
 <div class="n">1.</div>
@@ -108,27 +99,15 @@ html{scroll-padding-top:72px}
 <a class="btn" href="https://jimbers.github.io/Holt-Town-Land-Use-Proposal/">Open full screen</a>
 </div>
 <figure>
-<div class="live" style="aspect-ratio:4/3">
+<div class="live">
 <iframe src="https://jimbers.github.io/Holt-Town-Land-Use-Proposal/" title="Holt Town interactive 3D land use map" loading="lazy" allowfullscreen></iframe>
 <button class="cover" type="button">Click to explore the map</button>
 </div>
-<ul class="key">
-<li><i style="background:#f0c419"></i>Low density housing</li>
-<li><i style="background:#e8862a"></i>Medium density housing</li>
-<li><i style="background:#ee8f8f"></i>Office and commercial</li>
-<li><i style="background:#9b59d0"></i>Light industry</li>
-<li><i style="background:#2a9fd6"></i>Third spaces</li>
-<li><i style="background:#2c3e8f"></i>School</li>
-<li><i style="background:#c0392b"></i>Church</li>
-<li><i style="background:#1abc9c"></i>Grocery store</li>
-<li><i style="background:#7fc97f"></i>Medlock Green Way</li>
-<li><i style="background:#e5e5e5"></i>Existing buildings</li>
-</ul>
 </figure>
 </div>
 </section>
 
-<section class="proj flip" id="sunless-sea">
+<section class="proj map" id="sunless-sea">
 <div class="wrap">
 <div class="txt">
 <div class="n">2.</div>
@@ -136,10 +115,10 @@ html{scroll-padding-top:72px}
 <p>I built this interactive map for a political, economic, and war simulation game set in the Sunless Sea, an original fantasy world. When the game began, its geography was split between a hard-to-read image file and a 150-page Word document, which kept new players out.</p>
 <p>The map brought everything into one place, and more than 30 players have used it for a thousand hours since.</p>
 <a class="btn" href="https://jimbers.github.io/Sunless-Sea-Original-Map/">Open full screen</a>
-<p class="note">The web version includes downloadable GIS files.</p>
+<p>The web version includes downloadable GIS files.</p>
 </div>
 <figure>
-<div class="live" style="aspect-ratio:1/1">
+<div class="live">
 <iframe src="https://jimbers.github.io/Sunless-Sea-Original-Map/" title="The Sunless Sea interactive map" loading="lazy" allowfullscreen></iframe>
 <button class="cover" type="button">Click to explore the map</button>
 </div>
@@ -154,11 +133,11 @@ html{scroll-padding-top:72px}
 <h2>Syracuse Sidewalk Workplan</h2>
 <p>At the City of Syracuse, I maintained the main planning map for the 2024–2025 Sidewalk Replacement Program, exporting it from ArcGIS and finishing it in Adobe Illustrator.</p>
 <p>It told construction companies what logistics to prepare for, and showed elected officials and city staff what the program's tax dollars were buying.</p>
-<p class="note">Shared with the City of Syracuse's permission.</p>
+<p>Shared with the City of Syracuse's permission.</p>
 </div>
 <figure>
 <a href="syracuse-workplan.pdf" target="_blank" rel="noopener" title="Open the full size PDF"><img src="img/syracuse-workplan.jpg" alt="City of Syracuse 2024 to 2025 sidewalk workplan map showing planned and previous sidewalk work, snow clearing routes and ARPA qualified census tracts" width="1200" height="1854" loading="lazy"></a>
-<p class="note">Click the map to open the full size PDF.</p>
+<p>Click the map to open the full size PDF.</p>
 </figure>
 </div>
 </section>
@@ -169,7 +148,6 @@ html{scroll-padding-top:72px}
 .foot h2{font-size:clamp(30px,4vw,40px)}
 .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:18px}
 .foot a{color:#fff}
-.foot small{display:block;width:100%;font-size:15px;opacity:.8;margin-top:8px}
 </style>
 <footer class="foot" id="contact">
 <div class="wrap">
